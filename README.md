@@ -1,7 +1,7 @@
 
 # AUS WiFi AutoLogin 
 
-A Python automation script that logs you into **Assam University Silchar's** "CAMPUS CONNECT AUS" WiFi network using Selenium and the Brave browser. The script is automatically triggered on WiFi connection via Windows Task Scheduler.
+Python automation scripts that log you into **Assam University Silchar's** "CAMPUS CONNECT AUS" WiFi network with Selenium — a Brave/ChromeDriver script (`AUS_wifi_connect.py`) and an optional Firefox/GeckoDriver script (`AUS_wifi_connect_firefox.py`). The script is automatically triggered on WiFi connection via Windows Task Scheduler.
 
 ---
 
@@ -43,14 +43,7 @@ A Python automation script that logs you into **Assam University Silchar's** "CA
    - `FIREFOX_BROWSER_PATH` (optional, only if using Firefox): Full path to the Firefox browser (e.g., C:\Program Files\Mozilla Firefox\firefox.exe).​
    - `GECKO_DRIVER_PATH` (only if using Firefox): Path to your GeckoDriver executable (e.g., D:\Drivers\geckodriver\geckodriver.exe).​
 
-4. **Install Dependencies**:
-   You can either install them manually or create a `requirements.txt` file with the following contents:
-   ```txt
-   selenium>=4.0.0
-   requests>=2.25.0
-   ```
-
-5. **(Optional) Disable Captive Portal Detection**:
+4. **(Optional) Disable Captive Portal Detection**:
    Run this in an elevated terminal (Admin) to disable the captive portal detection that auto-opens the login page:
    ```bash
    reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\NlaSvc\Parameters\Internet" /v EnableActiveProbing /t REG_DWORD /d 0 /f
@@ -63,7 +56,11 @@ A Python automation script that logs you into **Assam University Silchar's** "CA
 Once the setup is complete, you can run the script using the following command:
 
 ```bash
-python aus_wifi_autologin.py
+# Brave/ChromeDriver (default)
+python AUS_wifi_connect.py
+
+# Firefox/GeckoDriver alternative (requires FIREFOX_BROWSER_PATH + GECKO_DRIVER_PATH)
+python AUS_wifi_connect_firefox.py
 ```
 
 Alternatively, you can schedule this script using **Windows Task Scheduler** to run automatically when you connect to the "CAMPUS CONNECT AUS" WiFi network. 
