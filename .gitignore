@@ -7,3 +7,4 @@ env/
 .env
 geckodriver.log
 chromedriver.log
+.pytest_cache/
